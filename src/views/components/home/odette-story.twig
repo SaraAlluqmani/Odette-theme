@@ -1,0 +1,31 @@
+{#
+| Variable            | Type    | Description                                              |
+|---------------------|---------|----------------------------------------------------------|
+| component.title     | ?string | العنوان (قصة أوديت)                                       |
+| component.subtitle  | ?string | السطر الإنجليزي الصغير (OUR STORY)                         |
+| component.text      | ?string | نص القصة، كل سطر جديد يظهر كفقرة                          |
+| component.image     | ?string | صورة اختيارية، وإذا فاضية يظهر شعار أوديت                  |
+| position            | int     | Sorting number start from zero                           |
+#}
+<section component-id="{{ componentId }}" data-testid="store-home-odette-story" class="s-block s-block--odette-story">
+    <div class="odette-story container">
+        <div class="odette-story__media">
+            {% if component.image %}
+                <img src="{{ component.image }}" alt="{{ component.title }}" loading="lazy">
+            {% else %}
+                <img src="{{ 'images/odette-logo.png'|asset }}" alt="{{ store.name }}" loading="lazy">
+            {% endif %}
+        </div>
+        <div class="odette-story__body">
+            {% if component.title %}
+                <h2 class="odette-story__title">{{ component.title }}</h2>
+            {% endif %}
+            {% if component.subtitle %}
+                <p class="odette-story__en" dir="ltr">{{ component.subtitle }}</p>
+            {% endif %}
+            {% if component.text %}
+                <p class="odette-story__text">{{ component.text }}</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
